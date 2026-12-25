@@ -1,0 +1,34 @@
+name: publish
+on:
+  push: { branches: [main] }
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+jobs:
+  publish-pages:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: SIRIUS-B1T3/spectra
+          path: _spectra_core
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Önceki gh-pages indeksini al (değişmezlik kontrolü için)
+        run: |
+          mkdir -p _prev
+          git fetch origin gh-pages 2>/dev/null && git show origin/gh-pages:index.json > _prev/index.json || rm -f _prev/index.json
+      - name: Deterministik indeks ve arşivleri üret
+        run: |
+          PREV_ARG=""
+          if [ -f _prev/index.json ]; then PREV_ARG="--previous _prev/index.json"; fi
+          PYTHONPATH=_spectra_core python -m spectra.cli registry build modules _site $PREV_ARG
+      - name: gh-pages dalına yayınla
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./_site
+          keep_files: true

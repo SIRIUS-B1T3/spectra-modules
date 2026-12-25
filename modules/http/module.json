@@ -1,0 +1,8 @@
+{
+  "id": "http",
+  "version": "1.0.0",
+  "description": "Sıfır bağımlılıklı, boyut ve şema sınırlı güvenli HTTP/HTTPS istemci modülü.",
+  "entry": "__init__.py",
+  "requires_spectra": ">=0.5.0",
+  "platforms": ["linux", "windows", "macos"]
+}
