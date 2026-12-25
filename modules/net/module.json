@@ -1,0 +1,8 @@
+{
+  "id": "net",
+  "version": "1.0.0",
+  "description": "Ağ araçları: port kontrolü, boş port bulma, DNS sorgusu, yerel IP ve SHA-256 doğrulamalı dosya indirme.",
+  "entry": "__init__.py",
+  "requires_spectra": ">=0.5.0",
+  "platforms": ["linux", "windows", "macos"]
+}

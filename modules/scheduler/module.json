@@ -1,0 +1,8 @@
+{
+  "id": "scheduler",
+  "version": "1.0.0",
+  "description": "Uygulama içi arka plan zamanlayıcı (tek seferlik ve periyodik görevler, Spectra olay yayını).",
+  "entry": "__init__.py",
+  "requires_spectra": ">=0.5.0",
+  "platforms": ["linux", "windows", "macos"]
+}

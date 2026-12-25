@@ -1,0 +1,8 @@
+{
+  "id": "settings",
+  "version": "1.0.0",
+  "description": "Nokta-yollu (dot-path) kalıcı JSON uygulama ayarları (atomik yazma, varsayılanlar).",
+  "entry": "__init__.py",
+  "requires_spectra": ">=0.5.0",
+  "platforms": ["linux", "windows", "macos"]
+}
