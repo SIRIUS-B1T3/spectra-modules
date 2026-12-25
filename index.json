@@ -1,0 +1,243 @@
+{
+  "schema_version": 1,
+  "modules": {
+    "archive": {
+      "description": "Zip-slip korumalı güvenli ZIP ve TAR.GZ oluşturma, listeleme ve açma.",
+      "versions": {
+        "1.0.0": {
+          "url": "https://github.com/SIRIUS-B1T3/spectra-modules/releases/download/v1.1.0/archive-1.0.0.zip",
+          "sha256": "e73cfbd1c2a149f06dfdb61f78d649873d2eb209ef1999929ab6bd10f7f3fe23",
+          "tree_sha256": "2088ae3c90adf6b7768522bbde525b8d3e0b79ad69edbb687ff5218ffe63589b",
+          "requires": {},
+          "requires_spectra": ">=0.5.0",
+          "platforms": [
+            "linux",
+            "windows",
+            "macos"
+          ]
+        }
+      }
+    },
+    "crypto": {
+      "description": "Standart kütüphane tabanlı kriptografi yardımcıları (SHA-256/512, BLAKE2b, HMAC, PBKDF2, token, Base64).",
+      "versions": {
+        "1.0.0": {
+          "url": "https://github.com/SIRIUS-B1T3/spectra-modules/releases/download/v1.1.0/crypto-1.0.0.zip",
+          "sha256": "4504fe5cf7ee568ea2bd5d46ee2106dd12a9b505dbb82c4e1996abd65dbc3014",
+          "tree_sha256": "bd5a2c4cba154045c63cc03eaec7da1e9e20ba22f95c60b174a8a5baa2915119",
+          "requires": {},
+          "requires_spectra": ">=0.5.0",
+          "platforms": [
+            "linux",
+            "windows",
+            "macos"
+          ]
+        }
+      }
+    },
+    "csv_tools": {
+      "description": "UTF-8/BOM destekli CSV/TSV okuma, yazma ve JSON dönüştürme yardımcıları.",
+      "versions": {
+        "1.0.0": {
+          "url": "https://github.com/SIRIUS-B1T3/spectra-modules/releases/download/v1.1.0/csv_tools-1.0.0.zip",
+          "sha256": "00262a333e9b9ab78d3c70005bfa463b69d06d7aa47e85243b3ad93c61345251",
+          "tree_sha256": "2bf736e1866676ef7b0464a47a03bddd8b97dd8330ed0f4b5f8edef5d82ec784",
+          "requires": {},
+          "requires_spectra": ">=0.5.0",
+          "platforms": [
+            "linux",
+            "windows",
+            "macos"
+          ]
+        }
+      }
+    },
+    "fs": {
+      "description": "Güvenli dosya sistemi işlemleri (okuma, yazma, listeleme, stat, dizin oluşturma).",
+      "versions": {
+        "1.0.0": {
+          "url": "https://github.com/SIRIUS-B1T3/spectra-modules/releases/download/v1.1.0/fs-1.0.0.zip",
+          "sha256": "2b750a2a4697b9a8fa60369f7538bb2e0bfe95a2b1b8dabd9ae4c70edc5bda15",
+          "tree_sha256": "1d62335a34666da576e27a999f7d473cb38462e06d267583f247cfc6d1f55a38",
+          "requires": {},
+          "requires_spectra": ">=0.5.0",
+          "platforms": [
+            "linux",
+            "windows",
+            "macos"
+          ]
+        }
+      }
+    },
+    "http": {
+      "description": "Sıfır bağımlılıklı, boyut ve şema sınırlı güvenli HTTP/HTTPS istemci modülü.",
+      "versions": {
+        "1.0.0": {
+          "url": "https://github.com/SIRIUS-B1T3/spectra-modules/releases/download/v1.1.0/http-1.0.0.zip",
+          "sha256": "5e65356eea4faa19f1a3a81a11b38aecd126bebf94ba9854bc607224a4bf8155",
+          "tree_sha256": "e6a2494e5cd587bef84cd74113ca5783c86786a52f28b91edf744165a25e105f",
+          "requires": {},
+          "requires_spectra": ">=0.5.0",
+          "platforms": [
+            "linux",
+            "windows",
+            "macos"
+          ]
+        }
+      }
+    },
+    "kv": {
+      "description": "SQLite tabanlı kalıcı anahtar-değer (key-value) uygulama ayar ve veri deposu.",
+      "versions": {
+        "1.0.0": {
+          "url": "https://github.com/SIRIUS-B1T3/spectra-modules/releases/download/v1.1.0/kv-1.0.0.zip",
+          "sha256": "23a9f13c99f099bd2fc458f98ee3840c48e61184653294c181ab1ad40474f4f9",
+          "tree_sha256": "324d530fe29aaed8d2956977cc49bfc944c3524c4229cb5d0a813fbe1db9674d",
+          "requires": {},
+          "requires_spectra": ">=0.5.0",
+          "platforms": [
+            "linux",
+            "windows",
+            "macos"
+          ]
+        }
+      }
+    },
+    "log": {
+      "description": "Dönüşümlü (rotating) yapılandırılmış JSONL uygulama günlükçüsü.",
+      "versions": {
+        "1.0.0": {
+          "url": "https://github.com/SIRIUS-B1T3/spectra-modules/releases/download/v1.1.0/log-1.0.0.zip",
+          "sha256": "55cc8ef80c446fd6044bcc83ffa609fe5e0cd9326c27b0b98dbe0e062734e2e4",
+          "tree_sha256": "20b999d92f0d84e28d4a192de4959ca7cc625bf8c47bfad44f9a148c978d6337",
+          "requires": {},
+          "requires_spectra": ">=0.5.0",
+          "platforms": [
+            "linux",
+            "windows",
+            "macos"
+          ]
+        }
+      }
+    },
+    "markdown": {
+      "description": "Saf Python güvenli Markdown -> HTML dönüştürücü, frontmatter ve içindekiler (TOC) çıkarıcı.",
+      "versions": {
+        "1.0.0": {
+          "url": "https://github.com/SIRIUS-B1T3/spectra-modules/releases/download/v1.1.0/markdown-1.0.0.zip",
+          "sha256": "7e5524add92f6b694a9aa86527e194775c0ba7a8e12a4a1c34157150d3af6529",
+          "tree_sha256": "6c8cba341858a91592d8b9825e6759a3d964c8e9674687912ae2c81bb2c0bb86",
+          "requires": {},
+          "requires_spectra": ">=0.5.0",
+          "platforms": [
+            "linux",
+            "windows",
+            "macos"
+          ]
+        }
+      }
+    },
+    "net": {
+      "description": "Ağ araçları: port kontrolü, boş port bulma, DNS sorgusu, yerel IP ve SHA-256 doğrulamalı dosya indirme.",
+      "versions": {
+        "1.0.0": {
+          "url": "https://github.com/SIRIUS-B1T3/spectra-modules/releases/download/v1.1.0/net-1.0.0.zip",
+          "sha256": "9947441318dbeedafcbc55f0491de70f869843fa249da111f0021eb47adb3eef",
+          "tree_sha256": "7c30bc5a2ca86a08a87cb1661d12124da13eb5625e528e2ece57c2cbbfa56fff",
+          "requires": {},
+          "requires_spectra": ">=0.5.0",
+          "platforms": [
+            "linux",
+            "windows",
+            "macos"
+          ]
+        }
+      }
+    },
+    "process": {
+      "description": "İzin listesi (allowlist), zaman aşımı ve Windows CREATE_NO_WINDOW destekli güvenli komut çalıştırıcı.",
+      "versions": {
+        "1.0.0": {
+          "url": "https://github.com/SIRIUS-B1T3/spectra-modules/releases/download/v1.1.0/process-1.0.0.zip",
+          "sha256": "84b85a889c9db4cda5a046e352c446b1cbdde74fb47453f185177cc603be3def",
+          "tree_sha256": "b9dbc8981a53de3efc91261e4e94dc698ef4c8d341be7174cace9c353614c5a4",
+          "requires": {},
+          "requires_spectra": ">=0.5.0",
+          "platforms": [
+            "linux",
+            "windows",
+            "macos"
+          ]
+        }
+      }
+    },
+    "scheduler": {
+      "description": "Uygulama içi arka plan zamanlayıcı (tek seferlik ve periyodik görevler, Spectra olay yayını).",
+      "versions": {
+        "1.0.0": {
+          "url": "https://github.com/SIRIUS-B1T3/spectra-modules/releases/download/v1.1.0/scheduler-1.0.0.zip",
+          "sha256": "76bd67f736833e4d9ca2ea7b377969d1cac501948fd11d8b532859958ed78f00",
+          "tree_sha256": "d1ddb1a62d98075b6064db5e3a0b25a29ad9ab07fe61c6271cbd116848e0d5b2",
+          "requires": {},
+          "requires_spectra": ">=0.5.0",
+          "platforms": [
+            "linux",
+            "windows",
+            "macos"
+          ]
+        }
+      }
+    },
+    "settings": {
+      "description": "Nokta-yollu (dot-path) kalıcı JSON uygulama ayarları (atomik yazma, varsayılanlar).",
+      "versions": {
+        "1.0.0": {
+          "url": "https://github.com/SIRIUS-B1T3/spectra-modules/releases/download/v1.1.0/settings-1.0.0.zip",
+          "sha256": "e342960bd573938eb8c44ee61c408f887b2d9d9312b86eb1f4e17f9339af94ed",
+          "tree_sha256": "557af95edab3386ee939342a57e4370a1c6f2400071132cfa78de852a97b4a1e",
+          "requires": {},
+          "requires_spectra": ">=0.5.0",
+          "platforms": [
+            "linux",
+            "windows",
+            "macos"
+          ]
+        }
+      }
+    },
+    "sysinfo": {
+      "description": "İşletim sistemi, CPU, bellek ve disk kullanımı telemetrisi (sıfır dış bağımlılık).",
+      "versions": {
+        "1.0.0": {
+          "url": "https://github.com/SIRIUS-B1T3/spectra-modules/releases/download/v1.1.0/sysinfo-1.0.0.zip",
+          "sha256": "1e891cc04967b41dcc5e089a696ce88d0c61cebcf6bd3e41c2624fe8b33adcbd",
+          "tree_sha256": "1b6f163a212b6c996a8e45376284e415ce49e9110436c3d695da8f3fd05a92b3",
+          "requires": {},
+          "requires_spectra": ">=0.5.0",
+          "platforms": [
+            "linux",
+            "windows",
+            "macos"
+          ]
+        }
+      }
+    },
+    "system": {
+      "description": "Yerel dosya diyalogları, pano, standart dizinler ve güvenli dosya/URL açma.",
+      "versions": {
+        "1.1.0": {
+          "url": "https://github.com/SIRIUS-B1T3/spectra-modules/releases/download/v1.1.0/system-1.1.0.zip",
+          "sha256": "ad9fd1097a1bb6bc76fa75162d599d8079f1b9f9374042b0dbb17cf885118ab5",
+          "tree_sha256": "ce690d38cb97d3fb924b69b3f24953b48efc99ce9fb6f5baa8cb38e4c8a3adcd",
+          "requires": {},
+          "requires_spectra": ">=0.5.0",
+          "platforms": [
+            "linux",
+            "windows",
+            "macos"
+          ]
+        }
+      }
+    }
+  }
+}
