@@ -1,0 +1,8 @@
+{
+  "id": "cache",
+  "version": "1.0.0",
+  "description": "Çevrimdışı-öncelikli (offline-first) masaüstü ve mobil uygulamalar için TTL destekli kalıcı önbellek.",
+  "entry": "__init__.py",
+  "requires_spectra": ">=0.5.0",
+  "platforms": ["linux", "windows", "macos"]
+}

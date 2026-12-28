@@ -207,6 +207,25 @@ class ExtraModulesTests(unittest.TestCase):
         self.assertIn("<li>öğe 1</li>", html_out)
         self.assertIn("Merhaba dünya", mod.strip(doc))
 
+    def test_12_device_and_ttl_cache_modules(self):
+        dev = _load("device")
+        di = dev.info()
+        self.assertIn("platform", di)
+        self.assertIn("is_mobile", di)
+        self.assertIn("percent", dev.battery())
+
+        cm = _load("cache")
+        with tempfile.TemporaryDirectory() as td:
+            cm.configure(Path(td) / "ttl_cache.json")
+            cm.set("k1", {"a": 1}, ttl_seconds=60)
+            self.assertEqual(cm.get("k1"), {"a": 1})
+            cm.set("short", "bye", ttl_seconds=0.02)
+            time.sleep(0.05)
+            self.assertIsNone(cm.get("short"))
+            self.assertEqual(cm.stats()["active"], 1)
+            self.assertTrue(cm.delete("k1"))
+            self.assertEqual(cm.clear(), 0)
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)

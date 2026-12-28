@@ -1,0 +1,8 @@
+{
+  "id": "device",
+  "version": "1.0.0",
+  "description": "Masaüstü ve mobil cihaz bilgisi (platform, is_mobile, saat dilimi, dil, pil durumu).",
+  "entry": "__init__.py",
+  "requires_spectra": ">=0.5.0",
+  "platforms": ["linux", "windows", "macos"]
+}
