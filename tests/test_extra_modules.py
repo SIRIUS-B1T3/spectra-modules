@@ -226,6 +226,45 @@ class ExtraModulesTests(unittest.TestCase):
             self.assertTrue(cm.delete("k1"))
             self.assertEqual(cm.clear(), 0)
 
+    def test_13_mobile_ready_modules(self):
+        import os
+        conn = _load("connectivity")
+        self.assertIsInstance(conn.local_ip(), str)
+        unreachable = conn.can_reach("127.0.0.1", port=1, timeout=0.2)
+        self.assertIn("reachable", unreachable)
+
+        prefs = _load("preferences")
+        with tempfile.TemporaryDirectory() as td:
+            old = os.environ.get("FW_DATA_DIR")
+            os.environ["FW_DATA_DIR"] = td
+            try:
+                prefs.set("theme", "dark", namespace="app")
+                self.assertEqual(prefs.get("theme", namespace="app"), "dark")
+                self.assertEqual(prefs.all(namespace="app"), {"theme": "dark"})
+                self.assertTrue(prefs.remove("theme", namespace="app")["removed"])
+                self.assertIsNone(prefs.get("theme", namespace="app"))
+                prefs.set("x", 1, namespace="app")
+                self.assertTrue(prefs.clear(namespace="app")["cleared"])
+                self.assertEqual(prefs.all(namespace="app"), {})
+            finally:
+                if old is None:
+                    os.environ.pop("FW_DATA_DIR", None)
+                else:
+                    os.environ["FW_DATA_DIR"] = old
+
+        perms = _load("permissions")
+        self.assertIn("camera", perms.supported())
+        self.assertEqual(perms.check("storage")["permission"], "storage")
+        self.assertIn("notifications", perms.check_all())
+        with self.assertRaises(ValueError):
+            perms.check("invalid_perm")
+
+        sh = _load("share")
+        with self.assertRaises(ValueError):
+            sh.open_url("javascript:alert(1)")
+        empty_res = sh.share_text("")
+        self.assertFalse(empty_res["shared"])
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)
