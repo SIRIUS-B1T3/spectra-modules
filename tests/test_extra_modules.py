@@ -254,7 +254,10 @@ class ExtraModulesTests(unittest.TestCase):
 
         perms = _load("permissions")
         self.assertIn("camera", perms.supported())
+        self.assertIn("biometric", perms.supported())
         self.assertEqual(perms.check("storage")["permission"], "storage")
+        self.assertEqual(perms.check("biometric")["permission"], "biometric")
+        self.assertEqual(perms.check("android.permission.USE_BIOMETRIC")["permission"], "android.permission.USE_BIOMETRIC")
         self.assertIn("notifications", perms.check_all())
         with self.assertRaises(ValueError):
             perms.check("invalid_perm")

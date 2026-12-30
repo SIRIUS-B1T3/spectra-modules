@@ -2,19 +2,25 @@
 from __future__ import annotations
 
 import os
+import re
 import sys
 from typing import Any
 
-__version__ = "1.0.0"
+__version__ = "1.1.0"
 
-_SUPPORTED = ("camera", "microphone", "location", "storage", "notifications")
 _ANDROID_MAP = {
     "camera": "android.permission.CAMERA",
     "microphone": "android.permission.RECORD_AUDIO",
     "location": "android.permission.ACCESS_FINE_LOCATION",
     "storage": "android.permission.READ_EXTERNAL_STORAGE",
     "notifications": "android.permission.POST_NOTIFICATIONS",
+    "biometric": "android.permission.USE_BIOMETRIC",
+    "bluetooth": "android.permission.BLUETOOTH_CONNECT",
+    "nfc": "android.permission.NFC",
+    "vibrate": "android.permission.VIBRATE",
 }
+_SUPPORTED = tuple(_ANDROID_MAP.keys())
+_RAW_ANDROID_RE = re.compile(r"^[A-Za-z0-9_.]+\.permission\.[A-Z0-9_]+$")
 
 
 def _effective_platform() -> str:
@@ -31,9 +37,21 @@ def supported() -> list[str]:
 
 
 def check(name: str) -> dict[str, Any]:
-    perm = str(name or "").strip().lower()
-    if perm not in _SUPPORTED:
-        raise ValueError(f"Desteklenmeyen izin adı: {perm!r} (desteklenenler: {', '.join(_SUPPORTED)})")
+    """Kısa izin adını (örn. 'camera', 'biometric') veya ham Android izin dizesini
+    (örn. 'android.permission.USE_BIOMETRIC') sorgular."""
+    raw = str(name or "").strip()
+    low = raw.lower()
+    if low in _ANDROID_MAP:
+        perm_key = low
+        android_perm = _ANDROID_MAP[low]
+    elif _RAW_ANDROID_RE.match(raw):
+        perm_key = raw
+        android_perm = raw
+    else:
+        raise ValueError(
+            f"Desteklenmeyen izin adı: {raw!r} "
+            f"(desteklenen kısa adlar: {', '.join(_SUPPORTED)} veya 'android.permission.<AD>')"
+        )
     plat = _effective_platform()
     if plat == "android":
         status = "prompt"
@@ -41,17 +59,15 @@ def check(name: str) -> dict[str, Any]:
             from java import jclass  # type: ignore
             Python = jclass("com.chaquo.python.Python")
             ctx = Python.getPlatform().getApplication()
-            pm_granted = 0
-            res = ctx.checkSelfPermission(_ANDROID_MAP[perm])
-            status = "granted" if res == pm_granted else "denied"
+            res = ctx.checkSelfPermission(android_perm)
+            status = "granted" if res == 0 else "denied"
         except Exception:
             status = "prompt"
-        return {"permission": perm, "status": status, "platform": plat}
+        return {"permission": perm_key, "android_permission": android_perm, "status": status, "platform": plat}
     if plat == "ios":
-        return {"permission": perm, "status": "prompt", "platform": plat}
-    # Masaüstünde depolama ve bildirimler varsayılan olarak erişilebilir kabul edilir
-    desktop_status = "granted" if perm in ("storage", "notifications") else "unknown"
-    return {"permission": perm, "status": desktop_status, "platform": plat}
+        return {"permission": perm_key, "status": "prompt", "platform": plat}
+    desktop_status = "granted" if perm_key in ("storage", "notifications") else "unknown"
+    return {"permission": perm_key, "status": desktop_status, "platform": plat}
 
 
 def check_all() -> dict[str, str]:
