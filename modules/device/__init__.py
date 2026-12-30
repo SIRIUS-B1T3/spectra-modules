@@ -1,32 +1,24 @@
-"""`device` modülü: çapraz platform (masaüstü + mobil) cihaz ve pil bilgisi (sıfır dış bağımlılık)."""
+"""`device` modülü: masaüstü cihaz ve pil bilgisi (sıfır dış bağımlılık)."""
 from __future__ import annotations
 
 import locale
-import os
 import platform
 import sys
 import time
 from pathlib import Path
 from typing import Any
 
-__version__ = "1.0.0"
+__version__ = "1.1.0"
 
 
-def _effective_platform() -> str:
-    drv = os.environ.get("FW_DRIVER", "").lower()
-    if drv in ("android", "ios"):
-        return drv
-    if "ANDROID_ROOT" in os.environ or "ANDROID_DATA" in os.environ:
-        return "android"
+def _desktop_platform() -> str:
     return {"win32": "windows", "darwin": "macos"}.get(sys.platform, "linux")
 
 
 def info() -> dict[str, Any]:
-    plat = _effective_platform()
+    plat = _desktop_platform()
     return {
         "platform": plat,
-        "is_mobile": plat in ("android", "ios"),
-        "is_desktop": plat in ("linux", "windows", "macos"),
         "arch": platform.machine(),
         "python": platform.python_version(),
         "locale": (locale.getlocale()[0] or ""),

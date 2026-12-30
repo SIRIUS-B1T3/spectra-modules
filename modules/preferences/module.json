@@ -1,8 +1,8 @@
 {
   "id": "preferences",
-  "version": "1.0.0",
-  "description": "Masaüstü ve mobil (FW_DATA_DIR uyumlu) hafif anahtar-değer kullanıcı tercihleri deposu.",
+  "version": "1.1.0",
+  "description": "Masaüstü uygulamaları için hafif anahtar-değer kullanıcı tercihleri deposu.",
   "entry": "__init__.py",
   "requires_spectra": ">=0.5.0",
-  "platforms": ["linux", "windows", "macos", "android", "ios"]
+  "platforms": ["linux", "windows", "macos"]
 }

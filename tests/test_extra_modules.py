@@ -211,7 +211,7 @@ class ExtraModulesTests(unittest.TestCase):
         dev = _load("device")
         di = dev.info()
         self.assertIn("platform", di)
-        self.assertIn("is_mobile", di)
+        self.assertNotIn("is_mobile", di)
         self.assertIn("percent", dev.battery())
 
         cm = _load("cache")
@@ -254,10 +254,7 @@ class ExtraModulesTests(unittest.TestCase):
 
         perms = _load("permissions")
         self.assertIn("camera", perms.supported())
-        self.assertIn("biometric", perms.supported())
         self.assertEqual(perms.check("storage")["permission"], "storage")
-        self.assertEqual(perms.check("biometric")["permission"], "biometric")
-        self.assertEqual(perms.check("android.permission.USE_BIOMETRIC")["permission"], "android.permission.USE_BIOMETRIC")
         self.assertIn("notifications", perms.check_all())
         with self.assertRaises(ValueError):
             perms.check("invalid_perm")

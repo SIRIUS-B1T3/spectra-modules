@@ -1,14 +1,13 @@
-"""`share` modülü: çapraz platform metin paylaşımı ve güvenli URL açma (sıfır dış bağımlılık)."""
+"""`share` modülü: masaüstü pano paylaşımı ve güvenli URL açma (sıfır dış bağımlılık)."""
 from __future__ import annotations
 
-import os
 import shutil
 import subprocess
 import sys
 import webbrowser
 from typing import Any
 
-__version__ = "1.0.0"
+__version__ = "1.1.0"
 _ALLOWED_SCHEMES = ("http://", "https://", "mailto:")
 
 
@@ -28,22 +27,10 @@ def _copy_clipboard(text: str) -> bool:
 
 
 def share_text(text: str, title: str = "") -> dict[str, Any]:
-    """Metni mobil paylaşım sayfasıyla veya masaüstünde panoya kopyalayarak paylaşır."""
+    """Metni masaüstü panosuna kopyalayarak paylaşır."""
     body = str(text or "")
     if not body:
         return {"shared": False, "method": "none", "text_len": 0}
-    if os.environ.get("FW_DRIVER", "").lower() == "android" or "ANDROID_ROOT" in os.environ:
-        try:
-            from java import jclass  # type: ignore
-            Intent = jclass("android.content.Intent")
-            intent = Intent(Intent.ACTION_SEND)
-            intent.setType("text/plain")
-            intent.putExtra(Intent.EXTRA_TEXT, body)
-            if title:
-                intent.putExtra(Intent.EXTRA_SUBJECT, str(title))
-            return {"shared": True, "method": "android_intent", "text_len": len(body)}
-        except Exception:
-            return {"shared": False, "method": "android_unavailable", "text_len": len(body)}
     copied = _copy_clipboard(body)
     return {"shared": copied, "method": "clipboard" if copied else "noop", "text_len": len(body)}
 

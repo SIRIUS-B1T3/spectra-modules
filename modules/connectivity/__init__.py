@@ -1,21 +1,15 @@
-"""`connectivity` modülü: masaüstü + mobil ağ durumu ve erişilebilirlik kontrolü (sıfır dış bağımlılık)."""
+"""`connectivity` modülü: masaüstü ağ durumu ve erişilebilirlik kontrolü (sıfır dış bağımlılık)."""
 from __future__ import annotations
 
-import os
 import socket
 import sys
 import time
 from typing import Any
 
-__version__ = "1.0.0"
+__version__ = "1.1.0"
 
 
-def _effective_platform() -> str:
-    drv = os.environ.get("FW_DRIVER", "").lower()
-    if drv in ("android", "ios"):
-        return drv
-    if "ANDROID_ROOT" in os.environ or "ANDROID_DATA" in os.environ:
-        return "android"
+def _desktop_platform() -> str:
     return {"win32": "windows", "darwin": "macos"}.get(sys.platform, "linux")
 
 
@@ -50,7 +44,7 @@ def status(host: str = "1.1.1.1", port: int = 53, timeout: float = 1.5) -> dict[
         "online": bool(res["reachable"]),
         "local_ip": local_ip(),
         "latency_ms": res["latency_ms"],
-        "platform": _effective_platform(),
+        "platform": _desktop_platform(),
     }
 
 
